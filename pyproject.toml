@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-inference-sla-coalescer"
+version = "0.1.0"
+description = "Coalesces async LLM requests into deadline-aligned micro-batches for 50% cost savings."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+batch-inference-sla-coalescer = "batch_inference_sla_coalescer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["batch_inference_sla_coalescer*"]
